@@ -728,3 +728,86 @@ de uma pessoa sem camisa e comunicar o serviço de troca de telhado com mais cla
   anteriormente pelo `background-size: cover`;
 - As duas versões estão comprimidas e incorporadas ao `index.html` em Base64, sem
   carregamento externo durante a visita.
+
+## 26. Depoimentos, avisos internos e financiamento
+
+Em 30 de julho de 2026, foram realizadas as seguintes atualizações:
+
+- O aviso visível que identificava as imagens de “Before & After” como fotografias
+  de banco foi removido da interface;
+- A informação sobre a origem e a necessidade de substituição por um projeto real
+  permanece registrada somente em comentários no código-fonte;
+- A etiqueta visível “Representative image” também foi retirada da fotografia da
+  seção sobre a empresa;
+- Foram incluídos quatro depoimentos de exemplo, cada um com cinco estrelas, nome,
+  cidade e serviço;
+- Os depoimentos estão marcados claramente no código como exemplos e precisam ser
+  substituídos por avaliações autênticas e verificadas antes da publicação;
+- Foi adicionada uma seção de financiamento após os serviços, com chamada para o
+  formulário de orçamento;
+- Nenhuma taxa, parcela, instituição ou condição comercial específica foi
+  inventada;
+- A seção informa que o financiamento está sujeito à aprovação de crédito e que
+  as condições podem variar.
+
+## 27. Ajustes mobile, proteção do formulário e peso do arquivo
+
+Em 30 de julho de 2026:
+
+- A rolagem horizontal involuntária foi bloqueada no `html` e no `body`;
+- Títulos longos agora podem quebrar de forma segura no celular;
+- Os filhos dos principais grids receberam `min-width: 0`, impedindo que o tamanho
+  mínimo do conteúdo aumente a largura da página;
+- A barra fixa de contato passou a respeitar a área segura do aparelho;
+- O rodapé ganhou espaço inferior adicional no mobile para que sua última linha
+  permaneça visível acima da barra fixa;
+- O formulário recebeu um campo honeypot invisível e uma verificação de tempo
+  mínimo de preenchimento;
+- O código registra que essas verificações precisam ser repetidas no endpoint do
+  formulário, junto de limitação de frequência, pois proteção apenas no navegador
+  pode ser contornada;
+- As seis imagens incorporadas somam aproximadamente 892 KB em formato binário;
+- O Base64 adiciona aproximadamente 297 KB de expansão, levando o HTML completo a
+  cerca de 1,25 MB;
+- As imagens não foram recomprimidas nesta etapa para evitar perda visual sem uma
+  decisão explícita sobre o equilíbrio entre qualidade e velocidade.
+
+## 28. Modos de demonstração e publicação do formulário
+
+O formulário foi preparado para dois comportamentos distintos:
+
+- `data-demo="true"` com `data-endpoint=""`: apresenta a mensagem normal de sucesso
+  e, logo abaixo, informa discretamente que a página está em modo demonstração e
+  que nenhum dado foi enviado;
+- `data-demo="false"` com `data-endpoint=""`: apresenta o aviso para telefonar,
+  evitando que um site publicado pareça aceitar solicitações sem encaminhá-las;
+- Quando um endpoint válido é informado, o formulário envia normalmente,
+  independentemente do modo de demonstração anterior;
+- Um comentário detalhado acima do formulário explica a configuração para uma
+  pessoa que nunca trabalhou no arquivo;
+- O comentário cita Formspree, Getform e Basin como opções de backend hospedado
+  que dispensam servidor próprio;
+- O envio passou a usar `FormData` com `Accept: application/json`, ampliando a
+  compatibilidade com serviços de formulário estático;
+- A integração continua exigindo apenas colar o endereço no atributo
+  `data-endpoint` e mudar `data-demo` para `false`, sem editar o JavaScript.
+
+## 29. Validação internacional dos campos
+
+O formulário passou a validar o conteúdo real, além de verificar se os campos estão
+simplesmente preenchidos:
+
+- Nome: exige pelo menos duas letras e aceita caracteres internacionais;
+- Telefone: aceita formatos dos Estados Unidos e do Brasil, com ou sem código
+  internacional, desde que o DDD ou area code esteja presente;
+- São aceitos caracteres comuns de telefone, como `+`, parênteses, espaços, pontos
+  e hífens, mas letras são rejeitadas;
+- E-mail: exige conteúdo antes e depois do `@` e um domínio completo;
+- Endereço: exige no mínimo cinco caracteres;
+- Descrição: exige no mínimo dez caracteres e mantém o limite máximo de 600;
+- Telefone e e-mail receberam exemplos de formato dentro dos campos;
+- Campos inválidos recebem borda vermelha e uma mensagem específica em inglês;
+- A validação ocorre durante a digitação, ao sair do campo e novamente antes do
+  envio;
+- A validação no navegador melhora a experiência, mas o futuro endpoint também
+  deverá validar e higienizar todos os valores recebidos.

@@ -38,9 +38,13 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-height) + 20px);
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
     }
 
     body {
+      max-width: 100%;
       margin: 0;
       color: var(--ink);
       background: var(--paper);
@@ -49,6 +53,13 @@
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    @supports (overflow: clip) {
+      html,
+      body {
+        overflow-x: clip;
+      }
     }
 
     body.nav-open {
@@ -66,6 +77,13 @@
     select,
     textarea {
       font: inherit;
+    }
+
+    input:user-invalid,
+    select:user-invalid,
+    textarea:user-invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(180, 35, 24, .1);
     }
 
     button,
@@ -98,6 +116,7 @@
     h2,
     h3 {
       line-height: 1.05;
+      overflow-wrap: break-word;
     }
 
     h1 {
@@ -134,6 +153,28 @@
     .container {
       width: min(calc(100% - 40px), var(--container));
       margin-inline: auto;
+    }
+
+    .hero__grid > *,
+    .storm__grid > *,
+    .about__grid > *,
+    .financing__panel > *,
+    .section-heading > *,
+    .footer__top > * {
+      min-width: 0;
+    }
+
+    .bot-field {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      clip: rect(0 0 0 0) !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
     }
 
     .skip-link {
@@ -637,6 +678,18 @@
       background: #fef3f2;
     }
 
+    .form-demo-note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .68rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .form-demo-note[hidden] {
+      display: none;
+    }
+
     .form-status.is-success {
       color: var(--success);
       background: #ecfdf3;
@@ -1049,22 +1102,6 @@
       transform: translate(-50%, -50%);
     }
 
-    .stock-image-note {
-      position: absolute;
-      z-index: 3;
-      top: 18px;
-      left: 18px;
-      border-radius: 5px;
-      padding: 6px 9px;
-      color: rgba(255, 255, 255, .88);
-      background: rgba(10, 17, 22, .72);
-      font-size: .62rem;
-      font-weight: 800;
-      letter-spacing: .07em;
-      text-transform: uppercase;
-      backdrop-filter: blur(5px);
-    }
-
     .about__badge {
       position: absolute;
       z-index: 3;
@@ -1125,6 +1162,156 @@
       border-left: 3px solid var(--orange);
       content: "";
       transform: rotate(-45deg);
+    }
+
+    .financing {
+      padding-top: 0;
+      background: var(--paper);
+    }
+
+    .financing__panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(42px, 7vw, 92px);
+      border-radius: var(--radius-lg);
+      padding: clamp(40px, 6vw, 72px);
+      color: var(--white);
+      background:
+        linear-gradient(125deg, rgba(242, 101, 34, .13), transparent 45%),
+        var(--ink);
+      overflow: hidden;
+    }
+
+    .financing__panel::after {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -120px;
+      bottom: -150px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .financing__panel h2 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(2.25rem, 4.6vw, 4.2rem);
+    }
+
+    .financing__copy {
+      max-width: 650px;
+      color: #c8d2d7;
+      font-size: 1.02rem;
+    }
+
+    .financing__details {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 12px;
+      padding: clamp(26px, 4vw, 38px);
+      background: rgba(255, 255, 255, .055);
+    }
+
+    .financing__list {
+      display: grid;
+      gap: 17px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .financing__list li {
+      position: relative;
+      padding-left: 25px;
+      color: #eef3f5;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+
+    .financing__list li::before {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 6px;
+      left: 0;
+      border-radius: 50%;
+      background: var(--orange);
+      content: "";
+    }
+
+    .financing__details .button {
+      width: 100%;
+    }
+
+    .financing__legal {
+      margin-top: 14px;
+      color: #9fb0b9;
+      font-size: .68rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .testimonials {
+      background: var(--white);
+    }
+
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .testimonial-card {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: clamp(26px, 4vw, 38px);
+      background: var(--paper);
+    }
+
+    .testimonial-card__stars {
+      margin-bottom: 22px;
+      color: var(--orange);
+      font-size: 1rem;
+      letter-spacing: .15em;
+      line-height: 1;
+    }
+
+    .testimonial-card blockquote {
+      flex: 1;
+      margin: 0 0 28px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .testimonial-card__author {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .testimonial-card__author strong,
+    .testimonial-card__author span {
+      display: block;
+    }
+
+    .testimonial-card__author strong {
+      color: var(--ink);
+      font-size: .92rem;
+      text-transform: uppercase;
+    }
+
+    .testimonial-card__author span {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
     }
 
     .areas {
@@ -1441,6 +1628,7 @@
       .hero__grid,
       .storm__grid,
       .about__grid,
+      .financing__panel,
       .areas__panel {
         grid-template-columns: 1fr;
       }
@@ -1486,6 +1674,10 @@
         min-height: 430px;
       }
 
+      .financing__panel {
+        gap: 32px;
+      }
+
       .areas__panel {
         gap: 30px;
       }
@@ -1505,6 +1697,10 @@
 
       .mobile-actions {
         display: grid;
+      }
+
+      .site-footer {
+        padding-bottom: calc(148px + env(safe-area-inset-bottom));
       }
     }
 
@@ -1540,7 +1736,8 @@
       }
 
       h2 {
-        font-size: clamp(2.35rem, 12vw, 3.4rem);
+        font-size: clamp(2rem, 9.5vw, 2.85rem);
+        overflow-wrap: anywhere;
       }
 
       .hero {
@@ -1645,6 +1842,15 @@
         gap: 16px;
       }
 
+      .financing__panel {
+        margin-inline: -2px;
+        padding: 34px 24px;
+      }
+
+      .testimonials__grid {
+        grid-template-columns: 1fr;
+      }
+
       .areas__panel {
         margin-inline: -2px;
         padding: 34px 24px;
@@ -1667,6 +1873,11 @@
       .footer__bottom {
         align-items: flex-start;
         flex-direction: column;
+      }
+
+      .mobile-actions {
+        max-width: calc(100vw - 20px);
+        bottom: calc(10px + env(safe-area-inset-bottom));
       }
     }
 
@@ -1798,25 +2009,52 @@
           <p class="estimate-card__intro">Share a few details. Our team will follow up about your free estimate.</p>
 
           <!--
-            FORM INTEGRATION:
-            Add the approved form endpoint to data-endpoint below.
-            The JavaScript at the end of this file will send a JSON request to that URL.
+            FORM SETUP — READ THIS BEFORE PUBLISHING:
+
+            1. DEMONSTRATION:
+               Keep data-demo="true" and leave data-endpoint empty.
+               The complete success experience will be shown, but no data will leave
+               the browser. A small notice tells the tester that this is a demo.
+
+            2. PUBLISHED WEBSITE:
+               Create a form with a hosted form backend and paste the complete HTTPS
+               endpoint URL inside data-endpoint="". Then change data-demo to "false".
+               No JavaScript editing is required.
+
+               Services that work without maintaining your own server include:
+               - Formspree: https://formspree.io/
+               - Getform:   https://getform.io/
+               - Basin:     https://usebasin.com/
+
+               Confirm the selected service's plan, allowed domain, spam settings,
+               and required fields before publishing. The script submits standard
+               FormData and requests a JSON response.
+
+            ANTI-SPAM:
+            The "website" honeypot and submission-time check below provide a lightweight
+            browser-side filter. The production endpoint MUST repeat these checks
+            server-side and add rate limiting. Client-side checks alone can be bypassed.
           -->
-          <form id="estimate-form" data-endpoint="" novalidate>
+          <form id="estimate-form" data-endpoint="" data-demo="true" novalidate>
+            <div class="bot-field" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-grid">
               <div class="field">
                 <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
+                <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
               </div>
 
               <div class="field">
                 <label for="phone">Phone</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="+1 (512) 555-0142" required>
               </div>
 
               <div class="field">
                 <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com" required>
               </div>
 
               <div class="field">
@@ -1834,12 +2072,12 @@
 
               <div class="field field--full">
                 <label for="address">Property address</label>
-                <input id="address" name="address" type="text" autocomplete="street-address" required>
+                <input id="address" name="address" type="text" autocomplete="street-address" minlength="5" maxlength="160" required>
               </div>
 
               <div class="field field--full">
                 <label for="message">Briefly describe the issue</label>
-                <textarea id="message" name="message" maxlength="600" required></textarea>
+                <textarea id="message" name="message" minlength="10" maxlength="600" required></textarea>
               </div>
             </div>
 
@@ -1848,6 +2086,7 @@
             <input type="hidden" name="utm_campaign">
             <input type="hidden" name="utm_content">
             <input type="hidden" name="utm_term">
+            <input type="hidden" name="form_started_at">
 
             <button class="button" type="submit">
               <span class="submit-label">Request My Free Estimate</span>
@@ -1858,6 +2097,7 @@
 
             <p class="form-note">No obligation. We’ll only use your information to respond to your request.</p>
             <div class="form-status" role="status" aria-live="polite"></div>
+            <p class="form-demo-note" hidden>Demo mode — no information was sent.</p>
           </form>
         </div>
       </div>
@@ -1980,6 +2220,28 @@
       </div>
     </section>
 
+    <section class="financing">
+      <div class="container" id="financing">
+        <div class="financing__panel reveal">
+          <div>
+            <span class="eyebrow">Flexible financing</span>
+            <h2>A stronger roof. A payment plan that fits.</h2>
+            <p class="financing__copy">Roofing needs do not always wait for the perfect time. Ask our team about financing options that can help make your project more manageable.</p>
+          </div>
+
+          <div class="financing__details">
+            <ul class="financing__list">
+              <li>Convenient monthly payment options</li>
+              <li>A straightforward application process</li>
+              <li>Options for qualified homeowners</li>
+            </ul>
+            <a class="button" href="#estimate">Ask About Financing</a>
+            <p class="financing__legal">Financing is subject to credit approval. Available terms and conditions may vary.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="storm">
       <div class="container storm__grid" id="storm">
         <div class="reveal">
@@ -2024,9 +2286,15 @@
             <span class="eyebrow">Before &amp; after</span>
             <h2>See what a roof transformation can change.</h2>
           </div>
-          <p class="section-lead">A visual reference for the difference a renewed roofing system can make. NorthPeak project photos can replace these stock images later.</p>
+          <p class="section-lead">From worn, weathered materials to a clean, finished roofline, a renewed roofing system can transform the way a home looks and performs.</p>
         </div>
 
+        <!--
+          STOCK PHOTO NOTE:
+          These before-and-after images are licensed stock references, not a matching
+          NorthPeak project pair. Keep this information in the source code only.
+          Replace both with matching photographs from a real project when available.
+        -->
         <figure class="reveal">
           <div class="project-frame">
             <div class="project-frame__side project-frame__side--before" role="img" aria-label="Stock reference showing an aged and weathered roof">
@@ -2040,8 +2308,8 @@
             </div>
           </div>
           <figcaption class="project-caption">
-            <strong>Roof transformation reference</strong>
-            <span>Stock placeholders — not a single NorthPeak project. Replace with matching project photos when available.</span>
+            <strong>A visible difference</strong>
+            <span>A refreshed roofline brings lasting protection and stronger curb appeal.</span>
           </figcaption>
         </figure>
       </div>
@@ -2049,8 +2317,7 @@
 
     <section class="about">
       <div class="container about__grid" id="about">
-        <div class="about__visual reveal" role="img" aria-label="Representative image of a roofing professional arriving at a residential property">
-          <span class="stock-image-note">Representative image</span>
+        <div class="about__visual reveal" role="img" aria-label="Roofing professional arriving at a residential property">
           <div class="about__badge">
             <strong>25</strong>
             <span>Years of experience</span>
@@ -2070,6 +2337,62 @@
             <li>Clear project communication</li>
             <li>24/7 emergency tarping</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      IMPORTANT — SAMPLE TESTIMONIALS:
+      The four testimonials below are examples supplied for the design preview.
+      They must be replaced with verified, authentic customer reviews before this
+      page is published. Do not present sample reviews as real endorsements.
+    -->
+    <section class="testimonials">
+      <div class="container" id="testimonials">
+        <div class="section-heading reveal">
+          <div>
+            <span class="eyebrow">Homeowner stories</span>
+            <h2>Clear work. Honest answers. Details that matter.</h2>
+          </div>
+          <p class="section-lead">See what Austin-area homeowners value about working with NorthPeak.</p>
+        </div>
+
+        <div class="testimonials__grid">
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+            <blockquote>“Hail took out half our roof and I had no idea where to start. NorthPeak walked the roof with the adjuster, documented everything, and the claim went through without a fight. New roof was on in three days.”</blockquote>
+            <footer class="testimonial-card__author">
+              <strong>Marcus R.</strong>
+              <span>Round Rock, TX · Roof Replacement</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+            <blockquote>“Two other companies told me I needed a full replacement. NorthPeak found the actual leak, fixed it, and charged me a fraction of what I was quoted. That kind of honesty is why I'll call them again.”</blockquote>
+            <footer class="testimonial-card__author">
+              <strong>Danielle P.</strong>
+              <span>Austin, TX · Roof Repair</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+            <blockquote>“The crew showed up when they said they would and cleaned up so well I couldn't find a single nail in the driveway. They ran a magnet over the yard twice. Small thing, but it says everything.”</blockquote>
+            <footer class="testimonial-card__author">
+              <strong>Tom &amp; Sheila K.</strong>
+              <span>Cedar Park, TX · Roof Replacement</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-card__stars" role="img" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+            <blockquote>“Clear pricing, no pressure, and they answered every question in plain English. Finished on schedule and the house looks brand new from the street.”</blockquote>
+            <footer class="testimonial-card__author">
+              <strong>Javier M.</strong>
+              <span>Pflugerville, TX · Gutters &amp; Siding</span>
+            </footer>
+          </article>
         </div>
       </div>
     </section>
@@ -2171,11 +2494,21 @@
       const mobileNav = document.querySelector(".mobile-nav");
       const form = document.querySelector("#estimate-form");
       const formStatus = form.querySelector(".form-status");
+      const demoNotice = form.querySelector(".form-demo-note");
       const submitButton = form.querySelector('button[type="submit"]');
       const submitLabel = submitButton.querySelector(".submit-label");
+      const honeypot = form.elements.namedItem("website");
+      const startedAtField = form.elements.namedItem("form_started_at");
+      const nameField = form.elements.namedItem("name");
+      const phoneField = form.elements.namedItem("phone");
+      const emailField = form.elements.namedItem("email");
+      const addressField = form.elements.namedItem("address");
+      const messageField = form.elements.namedItem("message");
       const year = document.querySelector("#current-year");
+      let formStartedAt = Date.now();
 
       year.textContent = new Date().getFullYear();
+      startedAtField.value = new Date(formStartedAt).toISOString();
 
       const closeMenu = () => {
         menuButton.setAttribute("aria-expanded", "false");
@@ -2213,17 +2546,99 @@
         formStatus.className = `form-status is-visible is-${type}`;
       };
 
+      const hasAtLeastLetters = (value, minimum) => {
+        const letters = value.match(/\p{L}/gu) || [];
+        return letters.length >= minimum;
+      };
+
+      const isSupportedPhone = (value) => {
+        if (!/^[+\d().\s-]+$/.test(value)) return false;
+
+        const digits = value.replace(/\D/g, "");
+        const isUnitedStates =
+          digits.length === 10 ||
+          (digits.length === 11 && digits.startsWith("1"));
+        const isBrazil =
+          digits.length === 10 ||
+          digits.length === 11 ||
+          ((digits.length === 12 || digits.length === 13) && digits.startsWith("55"));
+
+        return isUnitedStates || isBrazil;
+      };
+
+      const isSupportedEmail = (value) =>
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(value);
+
+      const validateField = (field) => {
+        field.setCustomValidity("");
+        const value = field.value.trim();
+
+        if (field === nameField && value && !hasAtLeastLetters(value, 2)) {
+          field.setCustomValidity("Enter your full name using at least two letters.");
+        }
+
+        if (field === phoneField && value && !isSupportedPhone(value)) {
+          field.setCustomValidity("Enter a valid U.S. or Brazilian phone number, including the area code.");
+        }
+
+        if (field === emailField && value && !isSupportedEmail(value)) {
+          field.setCustomValidity("Enter a complete email address, such as name@example.com.");
+        }
+
+        if (field === addressField && value && value.length < 5) {
+          field.setCustomValidity("Enter a complete property address.");
+        }
+
+        if (field === messageField && value && value.length < 10) {
+          field.setCustomValidity("Please describe the issue using at least 10 characters.");
+        }
+
+        return field.checkValidity();
+      };
+
+      [nameField, phoneField, emailField, addressField, messageField].forEach((field) => {
+        field.addEventListener("input", () => validateField(field));
+        field.addEventListener("blur", () => validateField(field));
+      });
+
+      const validateForm = () => {
+        [nameField, phoneField, emailField, addressField, messageField].forEach(validateField);
+        return form.checkValidity();
+      };
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        demoNotice.hidden = true;
 
-        if (!form.checkValidity()) {
+        if (honeypot.value.trim()) {
+          form.reset();
+          setStatus("Thanks — your request was received.", "success");
+          return;
+        }
+
+        if (Date.now() - formStartedAt < 1800) {
+          setStatus("Please wait a moment and try again.", "error");
+          return;
+        }
+
+        if (!validateForm()) {
           form.reportValidity();
           return;
         }
 
         const endpoint = form.dataset.endpoint.trim();
+        const isDemo = form.dataset.demo === "true";
 
         if (!endpoint) {
+          if (isDemo) {
+            form.reset();
+            formStartedAt = Date.now();
+            startedAtField.value = new Date(formStartedAt).toISOString();
+            setStatus("Thanks — your request was received. Our team will be in touch shortly.", "success");
+            demoNotice.hidden = false;
+            return;
+          }
+
           setStatus("Online delivery is being connected. Please call (512) 555-0142 so we can help right away.", "error");
           return;
         }
@@ -2235,13 +2650,15 @@
         try {
           const response = await fetch(endpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+            headers: { "Accept": "application/json" },
+            body: new FormData(form)
           });
 
           if (!response.ok) throw new Error("Request failed");
 
           form.reset();
+          formStartedAt = Date.now();
+          startedAtField.value = new Date(formStartedAt).toISOString();
           setStatus("Thanks — your request was sent. Our team will be in touch shortly.", "success");
         } catch (error) {
           setStatus("We couldn’t send your request. Please call (512) 555-0142 for immediate help.", "error");
@@ -2254,10 +2671,20 @@
   </script>
 
   <!--
-    Stock photography used under the Pexels license:
+    Stock photography sources and implementation notes:
+    Pexels license: https://www.pexels.com/legal-pages/license/
     https://www.pexels.com/photo/roofer-installing-shingles-on-a-sunny-day-38028508/
     https://www.pexels.com/photo/professional-roofer-installing-shingles-on-new-roof-33404248/
     Pexels photo ID 38346742 (representative roofing professional).
+    https://www.pexels.com/photo/roof-repair-and-construction-in-fort-worth-33404981/
+    https://www.pexels.com/photo/beautiful-rural-house-with-shingles-roof-18098286/
+    Pixabay before image:
+    https://pixabay.com/photos/roof-roof-renovation-old-weathered-2752936/
+
+    The before-and-after stock photographs do not show the same property and do
+    not document a NorthPeak project. Replace them with a matching project pair
+    before claiming the comparison as completed NorthPeak work.
+
     Images are embedded and optimized; no externally hosted image is loaded at runtime.
   -->
 </body>
