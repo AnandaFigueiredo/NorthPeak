@@ -766,11 +766,42 @@ Em 30 de julho de 2026:
 - O código registra que essas verificações precisam ser repetidas no endpoint do
   formulário, junto de limitação de frequência, pois proteção apenas no navegador
   pode ser contornada;
-- As seis imagens incorporadas somam aproximadamente 892 KB em formato binário;
-- O Base64 adiciona aproximadamente 297 KB de expansão, levando o HTML completo a
-  cerca de 1,25 MB;
-- As imagens não foram recomprimidas nesta etapa para evitar perda visual sem uma
-  decisão explícita sobre o equilíbrio entre qualidade e velocidade.
+- As seis imagens foram redimensionadas de acordo com o maior tamanho em que
+  aparecem no layout e recomprimidas em JPEG com qualidade 72;
+- As dimensões máximas agora variam de 720 px a 1200 px;
+- As imagens incorporadas somam 536.478 bytes em formato binário;
+- O Base64 adiciona aproximadamente 179 KB de expansão;
+- O HTML completo caiu de 1.290.271 para 788.290 bytes, uma redução de
+  aproximadamente 39%;
+- A perda assumida é a redução de detalhe fino ao ampliar as fotografias além do
+  tamanho previsto no layout. No tamanho real de exibição da landing page, a
+  diferença visual é pequena; em contrapartida, o visitante baixa cerca de 502 KB
+  a menos. Isso representa aproximadamente quatro segundos a menos de transferência
+  em uma conexão de 1 Mbps, sem considerar latência.
+
+## 30. Correção tipográfica para desktop
+
+Após a revisão final:
+
+- Foi removido o `overflow-wrap: break-word` dos títulos;
+- Os títulos não podem mais ser divididos no meio de uma palavra;
+- Os valores máximos de `clamp()` foram reduzidos para que palavras longas, como
+  “Transformation” e “Replacement”, caibam na largura real de suas colunas;
+- Os ajustes específicos dos títulos de serviços, financiamento e áreas atendidas
+  também foram recalibrados;
+- A correção atua na causa do problema — proporção entre fonte e coluna — sem
+  esconder o estouro por meio de quebra arbitrária.
+
+## 31. Registro de alteração de escopo
+
+A seção de financiamento não fazia parte do briefing inicial. Ela foi solicitada
+depois da primeira versão completa e deve ser tratada como um acréscimo de escopo,
+mesmo tendo sido incorporada a esta entrega.
+
+Em projetos futuros, pedidos equivalentes devem ser registrados antes da execução,
+com indicação de impacto em prazo e valor, e implementados somente depois da
+aprovação do cliente. Uma solicitação tecnicamente simples ainda pode representar
+trabalho adicional de conteúdo, design, validação jurídica e testes.
 
 ## 28. Modos de demonstração e publicação do formulário
 
