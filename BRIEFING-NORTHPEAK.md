@@ -1,0 +1,647 @@
+# Briefing consolidado — NorthPeak Roofing & Construction
+
+> Documento-base do projeto. Deve ser consultado antes de qualquer decisão de design, conteúdo ou desenvolvimento.  
+> Última atualização: 29 de julho de 2026.
+
+## 1. Visão geral
+
+- **Empresa:** NorthPeak Roofing & Construction
+- **Localização:** Austin, Texas, Estados Unidos
+- **Segmento:** telhados e reformas residenciais
+- **Tipo de projeto:** landing page institucional de alta conversão
+- **Idioma da página:** somente inglês
+- **Entrega:** um único arquivo HTML
+- **Origem esperada do tráfego:** Google e redes sociais
+- **Prioridade de dispositivo:** mobile first, pois a maior parte do público acessará pelo celular
+
+## 2. Objetivos
+
+### Objetivo principal
+
+Converter visitantes em pedidos de orçamento por meio do formulário.
+
+### Objetivo secundário
+
+Gerar ligações telefônicas. O botão de telefone deve utilizar um link `tel:` para abrir diretamente a discagem em celulares.
+
+### CTA principal
+
+**Get a Free Estimate**
+
+### Mensagem principal da oferta
+
+- Orçamento gratuito e sem compromisso;
+- Ajuda rápida para danos causados por tempestades;
+- Auxílio durante o processo de acionamento do seguro.
+
+## 3. Posicionamento
+
+A NorthPeak deve ser apresentada como uma empresa:
+
+- robusta;
+- confiável;
+- experiente;
+- preparada para emergências;
+- conhecedora do mercado local;
+- capaz de ajudar o proprietário a lidar com danos de tempestade e com o processo do seguro.
+
+O auxílio com o acionamento do seguro é um dos argumentos comerciais mais fortes. No Texas, danos por granizo são frequentes, e a capacidade de orientar o cliente nesse processo deve receber destaque especial.
+
+## 4. Público
+
+O público principal é formado por proprietários de imóveis residenciais em Austin e cidades próximas que precisam de:
+
+- substituição ou reparo de telhado;
+- reparos após tempestades;
+- atendimento emergencial;
+- auxílio com o processo de seguro;
+- instalação ou manutenção de calhas e siding.
+
+## 5. Serviços
+
+A página apresentará cinco serviços:
+
+1. **Roof Replacement** — serviço principal e de maior ticket; deve receber mais destaque visual e comercial.
+2. **Roof Repair**
+3. **Gutters**
+4. **Siding**
+5. **Storm Damage**
+
+## 6. Diferenciais e elementos de confiança
+
+- Empresa licenciada e segurada;
+- 25 anos de mercado;
+- Orçamento gratuito;
+- Garantia de mão de obra;
+- Ajuda com acionamento do seguro;
+- Cobertura emergencial com lona;
+- Atendimento emergencial 24 horas.
+
+Esses diferenciais devem aparecer de forma rápida e escaneável, distribuídos pela página como elementos de confiança, e não somente reunidos em um parágrafo.
+
+## 7. Informações da empresa
+
+- **Telefone:** (512) 555-0142
+- **Localização informada:** Austin, Texas
+- **Segunda a sexta:** 7h às 18h
+- **Sábado:** 8h às 14h
+- **Emergências:** 24 horas
+
+Ainda não foi fornecido um endereço completo.
+
+## 8. Áreas atendidas
+
+- Austin
+- Round Rock
+- Cedar Park
+- Georgetown
+- Pflugerville
+- Kyle
+- Buda
+- San Marcos
+
+## 9. Estrutura prevista
+
+A ordem exata poderá ser refinada durante o design, mas a arquitetura inicial é:
+
+1. **Cabeçalho**
+   - Marca;
+   - Telefone;
+   - CTA “Get a Free Estimate”.
+
+2. **Hero**
+   - Proposta de valor direta;
+   - Orçamento gratuito e sem compromisso;
+   - Gancho relacionado a danos de tempestade;
+   - CTA principal;
+   - Acesso secundário para ligação;
+   - Formulário ou início imediato do fluxo de orçamento.
+
+3. **Faixa de confiança**
+   - Licenciada e segurada;
+   - 25 anos de experiência;
+   - Garantia de mão de obra;
+   - Atendimento emergencial.
+
+4. **Serviços**
+   - Destaque maior para Roof Replacement;
+   - Apresentação dos outros quatro serviços.
+
+5. **Sobre a empresa**
+   - Seção curta;
+   - Foco em experiência, atuação local e confiança;
+   - Sem uma narrativa institucional extensa.
+
+6. **Antes e depois**
+   - Área preparada para receber fotos reais posteriormente;
+   - Comparação visual clara entre cada par de imagens.
+
+7. **Por que escolher a NorthPeak**
+   - Diferenciais;
+   - Garantia;
+   - Experiência;
+   - Atendimento e processo transparente.
+
+8. **Assistência com seguro e danos de tempestade**
+   - Uma das seções comerciais mais importantes;
+   - Explicar de forma simples como a empresa ajuda o proprietário;
+   - Incluir cobertura emergencial com lona.
+
+9. **Depoimentos**
+   - Seção possível, condicionada ao fornecimento de depoimentos reais;
+   - Não inventar avaliações, nomes, notas ou relatos.
+
+10. **Áreas atendidas**
+    - Austin e as sete cidades próximas informadas.
+
+11. **Formulário final**
+    - Reforço da oferta;
+    - CTA “Get a Free Estimate”.
+
+12. **Rodapé**
+    - Telefone;
+    - Localização;
+    - Horários;
+    - Informações essenciais da empresa.
+
+## 10. Formulário de orçamento
+
+### Campos definidos
+
+- Nome;
+- Telefone;
+- E-mail;
+- Endereço;
+- Tipo de serviço;
+- Descrição curta do problema.
+
+### Comportamento esperado
+
+- O formulário é a conversão principal da página;
+- Deve ser curto, claro e fácil de preencher no celular;
+- Deve indicar claramente que o orçamento é gratuito e sem compromisso;
+- Precisa oferecer feedback visual de envio, erro e sucesso;
+- A implementação definitiva depende da definição de onde os leads serão recebidos.
+
+### Pendência técnica crítica
+
+Um arquivo HTML estático não envia e-mails sozinho. Ainda é necessário definir:
+
+- o destino dos leads;
+- o serviço, backend ou recurso da hospedagem que processará o formulário;
+- a mensagem ou ação apresentada após o envio.
+
+## 11. Direção visual
+
+### Personalidade
+
+- Robusta;
+- Confiável;
+- Direta;
+- Profissional;
+- Ligada ao setor de construção residencial.
+
+### Evitar
+
+- Aparência de site de software ou startup;
+- Minimalismo excessivo;
+- Estética luxuosa ou premium demais;
+- Fotografias de banco de imagens;
+- Visual genérico e sem relação com roofing/construction.
+
+### Paleta indicada
+
+- **Grafite escuro:** cor estrutural principal;
+- **Azul-ardósia:** cor secundária;
+- **Laranja forte:** CTAs, ações e destaques de conversão.
+
+Os valores exatos das cores serão definidos durante o design, garantindo contraste e acessibilidade.
+
+### Tipografia
+
+- Sem serifa;
+- Robusta;
+- Muito legível em telas pequenas;
+- Hierarquia forte e leitura rápida.
+
+## 12. Imagens e materiais
+
+No momento, não foram fornecidos:
+
+- logotipo;
+- fotografias;
+- imagens de antes e depois;
+- fotos da equipe;
+- depoimentos;
+- selos;
+- certificados;
+- marcas parceiras.
+
+Não devem ser usadas fotos de banco de imagens.
+
+Até a entrega das fotos reais, a página terá molduras e espaços reservados intencionalmente desenhados. Eles devem comunicar claramente onde as imagens serão inseridas, sem parecer elementos quebrados ou inacabados.
+
+Como não existe logotipo, será necessária uma solução tipográfica temporária para o nome da empresa, sem presumir que se trata da identidade visual definitiva.
+
+## 13. Conteúdo
+
+- Todo o texto público será escrito em inglês;
+- O conteúdo faz parte do desenvolvimento;
+- O cliente/professor revisará o texto;
+- A redação deve ser direta, local, confiável e orientada à conversão;
+- Títulos e parágrafos devem ser curtos para facilitar a leitura no celular;
+- Não inventar certificações, avaliações, números, garantias adicionais ou informações comerciais não fornecidas.
+
+## 14. Requisitos técnicos já conhecidos
+
+- Um único arquivo HTML;
+- Layout totalmente responsivo;
+- Desenvolvimento mobile first;
+- Leitura rápida em celular;
+- CSS e JavaScript incorporados ao arquivo;
+- Nenhuma imagem hospedada externamente;
+- Espaços preparados para substituir posteriormente pelas fotos reais;
+- Botão de chamada com `tel:`;
+- Formulário eficiente e adequado a telas pequenas;
+- Estrutura adequada para tráfego de anúncios e redes sociais.
+
+## 15. Pesquisa de mercado solicitada
+
+Antes de fechar a direção visual, devem ser analisados três sites de empresas americanas de roofing.
+
+A pesquisa deverá observar:
+
+- proposta de valor no topo;
+- posição e repetição dos CTAs;
+- tratamento visual dos serviços;
+- elementos de confiança;
+- abordagem de storm damage e insurance claims;
+- estrutura e tamanho do formulário;
+- navegação e experiência mobile;
+- padrões úteis e problemas a evitar.
+
+A pesquisa será usada como referência estratégica, sem copiar identidade, layout ou conteúdo.
+
+## 16. Pendências antes da entrega definitiva
+
+### Necessárias para execução técnica/comercial
+
+- Prazo de entrega;
+- Destino dos leads do formulário;
+- Tecnologia ou serviço autorizado para processar os envios;
+- Pessoa responsável pela aprovação;
+- Quantidade de rodadas de revisão incluídas.
+
+### Necessárias para publicação final
+
+- Confirmação do endereço que deverá ser exibido, caso exista;
+- Fotos reais;
+- Pares corretos de antes e depois;
+- Depoimentos reais, caso a seção seja utilizada;
+- Confirmação final dos textos;
+- Logotipo, caso seja criado ou fornecido;
+- Política de privacidade ou texto de consentimento, se exigido pela solução de captação.
+
+## 17. Critérios para futuras perguntas ao cliente
+
+Antes de perguntar qualquer coisa, aplicar estes dois filtros:
+
+1. **Somente o cliente pode responder?**  
+   Informações comerciais, dados reais, permissões, prazos e responsáveis devem ser perguntados. Decisões normais de design devem ser propostas pelo profissional.
+
+2. **A resposta muda o escopo, o preço, a solução ou a execução?**  
+   Se não mudar nenhum desses pontos, a pergunta provavelmente pode ser eliminada.
+
+## 18. Decisões que não devem ser alteradas sem nova orientação
+
+- Formulário como conversão principal;
+- Ligação como conversão secundária;
+- Roof Replacement como serviço prioritário;
+- Cinco serviços no total;
+- CTA “Get a Free Estimate”;
+- Página somente em inglês;
+- Mobile first;
+- Visual robusto e confiável;
+- Grafite, azul-ardósia e laranja;
+- Sem fotos de banco de imagens;
+- Auxílio com seguro como argumento de destaque;
+- Entrega em um único arquivo HTML;
+- Sem imagens hospedadas externamente.
+
+## 19. Referências analisadas
+
+### Referência 1 — Mr. Roof
+
+- **Site:** https://www.mrroof.com
+- **Papel da referência:** observar hierarquia comercial, uso de prova social, apresentação de serviços e repetição de CTAs no mercado americano de roofing.
+
+#### Estrutura observada
+
+1. Barra superior para seleção de localização;
+2. Cabeçalho com logotipo, navegação, telefone e botão de orçamento;
+3. Hero dividido entre proposta de valor e formulário;
+4. Frase institucional curta de transição;
+5. Seção “Why Mr. Roof?” com provas e diferenciais;
+6. Grade de serviços;
+7. Blocos comerciais de ofertas, financiamento e garantia;
+8. Avaliações de clientes;
+9. Selos e premiações;
+10. Rodapé extenso.
+
+#### Linguagem visual
+
+- Fundo azul-marinho, branco e cinza muito claro;
+- Vermelho reservado principalmente para ações e para a marca;
+- Azul-claro usado como destaque em palavras e sublinhados;
+- Tipografia sem serifa, pesada e arredondada;
+- Títulos grandes e com alto contraste;
+- Grandes áreas claras intercaladas com blocos escuros;
+- Cartões retangulares e pouca ornamentação;
+- Ícones e ilustrações ajudam a identificar serviços rapidamente;
+- O resultado é sólido e comercial, sem aparência luxuosa.
+
+#### Hero
+
+- Em desktop, ocupa praticamente toda a primeira tela;
+- Composição aproximada de dois terços para mensagem/imagem e um terço para formulário;
+- O título é curto, memorável e orientado ao benefício: “Done in a day. Good for a lifetime.”;
+- Uma linha curta acima do título identifica o segmento;
+- O parágrafo explica velocidade, garantia e ausência de pressão comercial;
+- O formulário utiliza um painel azul-marinho, separado visualmente do conteúdo;
+- Telefone e orçamento permanecem visíveis no cabeçalho;
+- O site também apresenta acesso para situações de vazamento e tempestade.
+
+#### Conversão
+
+- O CTA de orçamento aparece no cabeçalho, no formulário e novamente próximo ao rodapé;
+- O telefone tem grande visibilidade;
+- O formulário começa na primeira dobra;
+- A copy reduz risco com “FREE estimate” e reforça tranquilidade;
+- Os botões usam uma única cor forte, facilitando reconhecer ações;
+- Um widget flutuante de mensagem cria mais um canal de contato.
+
+#### Provas de confiança
+
+- Números concretos são apresentados logo no início da seção de diferenciais;
+- Garantia, velocidade, avaliação BBB e quantidade de instalações são tratadas como argumentos comerciais;
+- Depoimentos são identificados como avaliações do Google;
+- Selos e prêmios aparecem juntos em uma faixa escura;
+- As provas são repetidas em diferentes momentos, em vez de depender de uma única seção.
+
+#### Serviços
+
+- Os serviços aparecem em uma grade de duas colunas;
+- Cada item tem ilustração, título, descrição curta e ação própria;
+- Roofing oferece dois caminhos distintos: substituição ou reparo;
+- A seção é fácil de escanear, mas os muitos botões deixam a experiência mais parecida com um site institucional completo do que com uma landing page focada.
+
+#### Pontos fortes a adaptar para a NorthPeak
+
+- Telefone e CTA principal sempre fáceis de localizar;
+- Formulário presente já no hero em desktop;
+- Headline curta e específica, seguida de explicação objetiva;
+- Uso disciplinado da cor forte apenas em ações;
+- Provas de confiança próximas dos pontos de conversão;
+- Diferenciação clara entre troca e reparo de telhado;
+- Textos focados em benefícios para o proprietário;
+- Repetição moderada do CTA ao longo da página;
+- Seção de avaliações simples e altamente legível;
+- Combinação visual de fundos claros e azul escuro adequada ao posicionamento robusto.
+
+#### Pontos que não devem ser copiados
+
+- Barra de seleção de localização, pois a NorthPeak atende uma única região;
+- Menu extenso e cheio de páginas, pois o projeto será uma landing page;
+- Quantidade excessiva de ofertas e rotas de navegação;
+- Chat flutuante, a menos que exista uma operação real para respondê-lo;
+- Formulário alto demais a ponto de o botão poder ficar abaixo da primeira dobra;
+- Rodapé institucional muito extenso;
+- Alegações, números, selos, notas ou garantias sem comprovação;
+- Imagens genéricas de banco;
+- Vermelho como cor principal, pois a direção aprovada para a NorthPeak usa laranja;
+- Copiar a promessa de instalação em um dia ou garantia vitalícia, pois essas condições não foram fornecidas.
+
+#### Aplicação preliminar na NorthPeak
+
+- Cabeçalho mais compacto, com marca tipográfica, telefone e botão laranja;
+- Hero em duas colunas no desktop e uma coluna no celular;
+- Texto do hero voltado a storm damage, orçamento gratuito e proteção da residência;
+- Formulário mais compacto que o da referência;
+- Ação de ligação secundária visível sem competir com o formulário;
+- Faixa de confiança logo após o hero com “Licensed & Insured”, “25 Years of Experience”, “Workmanship Warranty” e “24/7 Emergency Tarping”;
+- Roof Replacement tratado como serviço principal, com Repair, Gutters, Siding e Storm Damage como serviços complementares;
+- Insurance Claim Assistance transformado em seção comercial própria;
+- CTA laranja repetido somente nos momentos de maior intenção;
+- Rodapé reduzido às informações realmente necessárias.
+
+#### Avaliação da referência
+
+O Mr. Roof é uma boa referência de hierarquia comercial e confiança, mas não deve ser usado como molde literal. Ele representa uma empresa nacional, com múltiplas localidades, muitos serviços e infraestrutura de atendimento maior. Para a NorthPeak, a melhor adaptação é preservar a clareza, o contraste e a força das provas, enquanto se reduz navegação, quantidade de ações e peso institucional.
+
+### Referência 2 — GAF
+
+- **Site:** https://www.gaf.com/en-us
+- **Papel da referência:** observar força de marca, uso de imagens reais, composição editorial, organização de informações técnicas e apresentação de proteção, materiais e confiança.
+- **Observação sobre os prints:** as capturas foram feitas com o zoom do navegador reduzido para mostrar áreas maiores. Por isso, devem orientar a análise da sequência e da composição, mas não serão usadas como referência literal de tamanhos de fonte ou espaçamentos.
+
+#### Natureza da empresa e objetivo do site
+
+A GAF é uma fabricante de materiais para roofing, não uma prestadora local de instalação. Seu site atende simultaneamente proprietários, empreiteiros, arquitetos, gestores de edifícios e parceiros. A conversão principal é direcionar cada público para produtos, recursos ou profissionais certificados, especialmente por meio do CTA “Find a contractor”.
+
+Essa diferença é essencial: a NorthPeak deve aproveitar a autoridade visual da GAF, mas não sua arquitetura extensa e dividida entre diversos públicos.
+
+#### Estrutura observada
+
+1. Cabeçalho em dois níveis, com ferramentas, seleção de público e categorias;
+2. Hero com vídeo/imagem de instalação e painel de mensagem sobreposto;
+3. Atalhos rápidos;
+4. Bloco para localizar um profissional certificado;
+5. Seção de soluções e categorias de produto;
+6. Vitrine de cores e tipos de shingles;
+7. Depoimento associado à imagem de um projeto;
+8. Grade editorial de notícias, produtos e conteúdos;
+9. Seção institucional “Under this roof”;
+10. Rodapé corporativo extenso.
+
+#### Linguagem visual
+
+- Paleta extremamente controlada de vermelho, preto, branco e cinza-claro;
+- Vermelho usado na marca, botões, contornos e grandes planos de destaque;
+- Tipografia sem serifa, geométrica e encorpada;
+- Botões arredondados, mas com peso e contraste suficientes para não parecerem frágeis;
+- Fotografias de trabalho real, casas e materiais em primeiro plano;
+- Combinação de blocos amplos com grades editoriais densas;
+- Contornos vermelhos e elementos parcialmente sobrepostos às imagens;
+- Bastante espaço em branco nas áreas institucionais;
+- Texto preto e direto, sem excesso de efeitos decorativos.
+
+#### Hero
+
+- Imagem ou vídeo ocupa toda a largura disponível;
+- O foco visual está no trabalho acontecendo sobre o telhado, e não em uma fotografia genérica de fachada;
+- Um painel claro e levemente translúcido se sobrepõe à imagem;
+- A frase “We protect what matters most.” é emocional, curta e orientada à proteção;
+- O painel encaminha diferentes públicos para caminhos distintos;
+- O CTA principal do cabeçalho é “Find a contractor”.
+
+Para a NorthPeak, a lógica de mensagem sobreposta a uma imagem real é interessante. Entretanto, o seletor de públicos não é necessário: todo o hero deve conduzir ao orçamento.
+
+#### Navegação e arquitetura
+
+- O cabeçalho possui muitos níveis porque atende públicos e catálogos distintos;
+- A seleção “I am a” ajuda a organizar uma experiência complexa;
+- Mega menus acomodam dezenas de produtos e recursos;
+- Busca, idiomas e portal de parceiros reforçam o caráter corporativo;
+- Essa complexidade não deve ser reproduzida em uma landing page local.
+
+#### Atalhos rápidos
+
+- Uma faixa compacta reúne quatro ações identificadas por ícones;
+- Os atalhos encurtam a navegação para tarefas frequentes;
+- A NorthPeak pode aproveitar a mesma lógica para contatos ou informações urgentes, desde que não crie caminhos concorrentes.
+
+Uma adaptação possível seria uma faixa curta com:
+
+- Free Estimate;
+- Call Now;
+- Storm Damage;
+- Insurance Assistance.
+
+O formulário continuará sendo a ação principal.
+
+#### Produtos, soluções e materiais
+
+- A seção “The right solution for any project” utiliza um grande plano de cor com um cartão visual sobreposto;
+- Categorias de produto aparecem como uma lista simples;
+- A fotografia de shingles e telhados demonstra textura, acabamento e variedade;
+- O conteúdo aproxima o produto físico do usuário e evita abstrações típicas de sites de software;
+- A grade de cores mostra que imagens de detalhe podem ser tão úteis quanto fotos amplas das casas.
+
+Na NorthPeak, essa abordagem pode inspirar os espaços de fotos reais: telhado completo, detalhe do material, equipe trabalhando e antes/depois. Não será criada uma vitrine de produtos sem informações reais sobre os materiais utilizados pela empresa.
+
+#### Prova e autoridade
+
+- A marca usa liderança de mercado, certificação, garantias e escala como argumentos;
+- A indicação de profissionais certificados transfere parte da autoridade do fabricante ao instalador;
+- O depoimento é apresentado ao lado da fotografia da residência, criando uma conexão mais concreta entre relato e resultado;
+- Conteúdo técnico e materiais resistentes a impacto reforçam conhecimento do setor;
+- A GAF possui recursos específicos para danos de tempestade e materiais adequados a regiões sujeitas a granizo.
+
+Não se deve afirmar que a NorthPeak é certificada pela GAF ou utiliza seus produtos sem confirmação.
+
+#### Seção editorial
+
+- “What’s new at GAF” usa uma grade do tipo masonry, com cartões de alturas variadas;
+- A composição transmite variedade e volume de conteúdo;
+- É adequada a uma fabricante com notícias e catálogo;
+- Para uma landing page, essa densidade desviaria o visitante do orçamento e aumentaria muito o comprimento da página.
+
+#### Seção institucional
+
+- “Under this roof” combina uma imagem humana com texto institucional;
+- Um contorno vermelho sobre a foto cria identidade sem depender de efeitos complexos;
+- O texto conecta escala, proteção, cultura e propósito;
+- Essa composição pode inspirar o bloco curto “About NorthPeak”, usando uma moldura laranja e uma futura foto real da equipe.
+
+#### Pontos fortes a adaptar para a NorthPeak
+
+- Mensagem central baseada em proteção da residência;
+- Uso de fotos reais de trabalho, equipe e materiais;
+- Painel de conteúdo sobreposto ao espaço de imagem do hero;
+- Paleta disciplinada e cor de ação consistente;
+- Contrastes fortes entre planos claros e escuros;
+- Molduras coloridas como recurso de identidade;
+- Seções assimétricas com imagem e texto;
+- Depoimento associado a uma imagem real do resultado;
+- Botões com grande área de toque e texto direto;
+- Destaque visual para materiais, textura e acabamento;
+- Mistura equilibrada entre autoridade técnica e benefício emocional.
+
+#### Pontos que não devem ser copiados
+
+- Cabeçalho em dois níveis;
+- Mega menus, busca, portal e seleção de público;
+- Estrutura orientada a catálogo;
+- Vitrine extensa de produtos e cores sem dados reais;
+- Grade de notícias;
+- Rodapé corporativo muito grande;
+- Vermelho como identidade principal;
+- Excesso de caminhos e páginas;
+- Certificação GAF, liderança de mercado ou garantias não confirmadas;
+- Botões excessivamente arredondados se enfraquecerem o aspecto robusto;
+- Banner de cookies ocupando grande parte da primeira tela; qualquer aviso futuro deverá ser mais compacto e proporcional às necessidades reais.
+
+#### Aplicação preliminar na NorthPeak
+
+- Hero com moldura de imagem grande e espaço planejado para uma futura foto real de trabalho em telhado;
+- Painel de conteúdo sólido ou semitransparente sobre a área visual no desktop;
+- Headline combinando proteção, tempestade e resposta local;
+- Laranja usado como acento da mesma forma disciplinada que a GAF utiliza o vermelho;
+- Contornos laranja em algumas molduras de imagem;
+- Seção de assistência com seguro construída com composição assimétrica e alto contraste;
+- Bloco “About NorthPeak” com futura foto da equipe e texto curto;
+- Antes/depois valorizando detalhes reais do telhado;
+- Visual menos corporativo, com navegação e rodapé muito mais compactos.
+
+#### Avaliação da referência
+
+A GAF é mais útil como referência de identidade, fotografia e composição do que como referência direta de conversão. O site transmite escala e autoridade por meio de uma marca visual rigorosa, imagens reais e apresentação tangível dos materiais. Para a NorthPeak, devem ser aproveitados a sensação de proteção, os contrastes, as molduras e a proximidade com o trabalho físico. A arquitetura corporativa, o catálogo e a segmentação de públicos devem ser descartados.
+
+## 20. Direção final aprovada para o design
+
+Após a análise das referências, foi definida uma diferenciação importante:
+
+- Evitar o excesso de informação comum nos sites americanos analisados;
+- Criar uma experiência mais moderna, organizada e respirada;
+- Apresentar uma decisão principal por área da página;
+- Usar textos curtos e hierarquia visual clara;
+- Manter aparência robusta e ligada à construção, sem cair em um visual antiquado;
+- Não transformar a página em um site minimalista, luxuoso ou semelhante a software;
+- Aproveitar do Mr. Roof apenas a lógica de conversão;
+- Aproveitar da GAF apenas a força visual, materialidade e mensagem de proteção;
+- Priorizar desempenho: sem frameworks, bibliotecas pesadas, fontes externas, vídeos ou imagens de banco;
+- Usar componentes visuais desenhados com HTML, CSS e SVG inline;
+- Preservar bastante espaço entre seções e reduzir a quantidade de CTAs concorrentes;
+- Não incluir depoimentos até existirem relatos reais aprovados;
+- Não apresentar selos, notas, parceiros ou certificações além do que foi confirmado.
+
+### Princípio de interface
+
+Cada parte da página deve responder rapidamente a uma pergunta do visitante:
+
+1. A empresa resolve meu problema?
+2. Posso confiar nela?
+3. Qual serviço atende minha necessidade?
+4. Como ela ajuda após uma tempestade?
+5. Que tipo de resultado entrega?
+6. Atende minha cidade?
+7. Como peço um orçamento?
+
+O formulário é a ação principal. A ligação permanece como alternativa secundária, especialmente no celular.
+
+## 21. Implementação atual
+
+- **Arquivo principal:** `index.html`
+- Landing page implementada em um único arquivo;
+- CSS e JavaScript incorporados;
+- Nenhuma biblioteca, framework, fonte ou imagem externa;
+- Layout validado em 390 px, 768 px, 1024 px e 1440 px;
+- Sem rolagem horizontal nas larguras testadas;
+- Menu móvel testado;
+- Links telefônicos configurados com `tel:+15125550142`;
+- Campos do formulário associados a seus respectivos rótulos;
+- Parâmetros UTM capturados automaticamente quando presentes na URL;
+- Espaços de imagens preparados para receber fotos reais;
+- Depoimentos não incluídos por falta de relatos reais aprovados;
+- Formulário preparado para receber um endpoint por meio do atributo `data-endpoint`;
+- Enquanto o endpoint não estiver definido, o formulário não simula sucesso e orienta o usuário a ligar;
+- Testes concluídos sem erros de JavaScript.
+
+### Próximas substituições necessárias
+
+1. Conectar o endpoint real do formulário;
+2. Inserir as fotos originais de antes/depois;
+3. Inserir uma foto original da equipe ou de um local de trabalho;
+4. Substituir a marca tipográfica temporária caso seja fornecido um logotipo;
+5. Revisar e aprovar os textos em inglês;
+6. Confirmar os dados finais antes da publicação.
