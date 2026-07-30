@@ -641,7 +641,90 @@ O formulário é a ação principal. A ligação permanece como alternativa secu
 
 1. Conectar o endpoint real do formulário;
 2. Inserir as fotos originais de antes/depois;
-3. Inserir uma foto original da equipe ou de um local de trabalho;
+3. Substituir as imagens representativas por fotos próprias no futuro, caso sejam fornecidas;
 4. Substituir a marca tipográfica temporária caso seja fornecido um logotipo;
 5. Revisar e aprovar os textos em inglês;
 6. Confirmar os dados finais antes da publicação.
+
+## 22. Imagens de banco selecionadas
+
+Em 29 de julho de 2026, o cliente autorizou o uso de imagens de banco para apresentação da landing page.
+
+### Fonte e licença
+
+- **Banco:** Pexels;
+- **Licença consultada:** https://www.pexels.com/legal-pages/license/
+- A licença permite uso gratuito em sites e projetos comerciais;
+- Atribuição não é obrigatória, embora seja apreciada;
+- As imagens não devem sugerir que pessoas ou marcas fotografadas endossam a NorthPeak;
+- A fotografia da seção institucional é identificada na interface como “Representative image”.
+
+### Imagens usadas
+
+1. **Hero — instalação de shingles em Fort Worth, Texas**
+   - https://www.pexels.com/photo/roofer-installing-shingles-on-a-sunny-day-38028508/
+   - Fotógrafo: Ryan Stephens;
+   - Uso: fundo do hero com sobreposição escura.
+
+2. **Roof Replacement — aplicação de shingles em The Colony, Texas**
+   - https://www.pexels.com/photo/professional-roofer-installing-shingles-on-new-roof-33404248/
+   - Fotógrafo: Ryan Stephens;
+   - Uso: card principal de Roof Replacement.
+
+3. **Why NorthPeak — profissional chegando a uma residência**
+   - https://www.pexels.com/photo/38346742/
+   - Uso: imagem representativa na seção institucional;
+   - Não representa um funcionário real da NorthPeak.
+
+### Tratamento técnico
+
+- Três imagens selecionadas e comprimidas individualmente;
+- Resoluções adequadas ao tamanho real de exibição;
+- Fotografias incorporadas em Base64 dentro do `index.html`;
+- Nenhuma imagem é carregada de servidor externo durante a visita;
+- O HTML final possui aproximadamente 850 KB;
+- A seção “Antes e Depois” continua reservada para um par real de fotografias, evitando apresentar projetos diferentes como se fossem o mesmo trabalho;
+- Testes confirmaram zero requisições externas de imagens e ausência de rolagem horizontal no mobile.
+
+## 23. Revisão das imagens de banco — 29 de julho de 2026
+
+Esta revisão substitui as informações conflitantes da seção anterior:
+
+- O hero passou a usar uma fotografia mais aberta de uma casa no Texas durante a troca do telhado, para que residência, cobertura e equipe continuem identificáveis no recorte vertical:
+  - https://www.pexels.com/photo/new-roof-installation-on-brick-house-in-texas-34304714/
+  - Fotógrafo: Ryan Stephens;
+  - Local informado pelo banco: Weatherford, Texas.
+- A seção “Before & After” recebeu duas referências visuais de banco:
+  - Before: https://pixabay.com/photos/roof-roof-renovation-old-weathered-2752936/
+  - After: https://www.pexels.com/photo/beautiful-rural-house-with-shingles-roof-18098286/
+- As duas imagens de comparação não pertencem ao mesmo imóvel e não representam uma obra da NorthPeak;
+- Essa limitação é informada de forma explícita na própria página;
+- O par deve ser substituído por fotografias correspondentes de um projeto real quando o cliente fornecê-las;
+- As cinco fotografias utilizadas estão comprimidas e incorporadas no HTML em Base64;
+- Nenhuma fotografia é solicitada de um servidor externo durante a visita.
+
+## 24. Ajuste da navegação por âncoras
+
+Em 29 de julho de 2026, o alinhamento dos links do header foi corrigido:
+
+- Os links `Services`, `Storm Help`, `Our Work`, `Why Us` e `Service Area` agora apontam para o primeiro container de conteúdo de cada seção;
+- O grande espaçamento superior estrutural das seções deixa de aparecer como uma faixa vazia após a rolagem;
+- A compensação necessária para o header fixo continua ativa;
+- O mesmo comportamento é utilizado no menu desktop e no menu mobile.
+
+## 25. Revisão da imagem principal e do recorte mobile
+
+Em 30 de julho de 2026, a imagem principal foi substituída para eliminar a presença
+de uma pessoa sem camisa e comunicar o serviço de troca de telhado com mais clareza:
+
+- Nova referência: https://www.pexels.com/photo/roof-repair-and-construction-in-fort-worth-33404981/
+- A cena mostra uma casa no Texas durante uma troca de telhado, com a cobertura e o
+  trabalho executado claramente visíveis;
+- Foram preparadas versões separadas da mesma fotografia para desktop e celular;
+- No celular, o recorte vertical prioriza a casa e a área do telhado, evitando que
+  uma pessoa isolada se torne o assunto principal da imagem;
+- A fotografia mobile fica restrita à parte superior do hero e passa gradualmente
+  para o fundo grafite antes do formulário, impedindo o recorte extremo provocado
+  anteriormente pelo `background-size: cover`;
+- As duas versões estão comprimidas e incorporadas ao `index.html` em Base64, sem
+  carregamento externo durante a visita.
